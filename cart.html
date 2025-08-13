@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmo - </title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="fruits.html"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<h2>Your Cart</h2>
+<div class="cart">
+    <table id="cartTable">
+        <thead>
+            <tr>
+                <th>Item</th><th>Price</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+<div class="total">Total: ₹<span id="totalPrice">0</span></div>
+<button onclick="purchase()">Purchase & Print Receipt</button>
+
+<script>
+const products = [
+    { name: "Tomatoes", price: 40 },
+    { name: "Potatoes", price: 30 },
+    { name: "Onions", price: 50 },
+    { name: "Carrots", price: 25 }
+];
+
+let cart = [];
+
+function displayProducts() {
+    const productsDiv = document.getElementById("products");
+    products.forEach(p => {
+        productsDiv.innerHTML += 
+            <div class="product">
+                <h3>${p.name}</h3>
+                <p>₹${p.price}</p>
+                <button onclick="addToCart('${p.name}', ${p.price})">Add to Cart</button>
+            </div>
+        ;
+    });
+}
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCart();
+}
+
+function updateCart() {
+    const cartTable = document.querySelector("#cartTable tbody");
+    cartTable.innerHTML = "";
+    let total = 0;
+    cart.forEach(item => {
+        cartTable.innerHTML += `<tr><td>${item.name}</td><td>₹${item.price}</td></tr>`;
+        total += item.price;
+    });
+    document.getElementById("totalPrice").textContent = total;
+}
+
+function purchase() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+    let receipt = "---- Receipt ----\n";
+    let total = 0;
+    cart.forEach(item => {
+        receipt += `${item.name} - ₹${item.price}\n`;
+        total += item.price;
+    });
+    receipt += "-----------------\n";
+    receipt += `Total: ₹${total}\n`;
+    alert("Thank you for your purchase!\n\n" + receipt);
+    window.print();
+    cart = [];
+    updateCart();
+}
+
+displayProducts();
+</script>
+
+</body>
+</html>
